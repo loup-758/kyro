@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyro – Comprendre avant d'investir</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+<div class="bg-glow"><i></i><i></i><i></i></div>
+
+<!-- HEADER -->
+<header>
+  <div class="navbar">
+    <div class="logo" id="logoHome"><div class="logo-mark">◈</div>KYRO</div>
+    <nav>
+      <button class="nav-link keep active" data-view="list" type="button">Analyse</button>
+      <button class="nav-link portfolio-link keep" data-view="portfolio" type="button">💼 Mon portefeuille</button>
+      <button class="nav-link" id="navAI" type="button">Assistant IA</button>
+      <button class="nav-link" data-view="about" type="button">À propos</button>
+      <button class="theme-toggle" data-toggle-theme type="button" aria-label="Basculer entre mode clair et sombre">
+        <span class="t-light">☀ <em>Clair</em></span><span class="t-dark">☾ <em>Sombre</em></span>
+      </button>
+      <button class="pill-btn" id="changeLevel" type="button" aria-label="Changer de niveau">
+        <span class="dot"></span><span id="levelLabel">Débutant</span><span class="lvl-text">· Changer</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- CHOIX DU NIVEAU -->
+<section id="gate" aria-label="Choix du niveau">
+  <button class="theme-toggle gate-theme" data-toggle-theme type="button" aria-label="Basculer entre mode clair et sombre">
+    <span class="t-light">☀ <em>Clair</em></span><span class="t-dark">☾ <em>Sombre</em></span>
+  </button>
+
+  <div class="gate-inner">
+    <div class="gate-logo"><div class="logo-mark">◈</div>KYRO</div>
+    <h1>Comprendre avant <em>d'investir.</em></h1>
+    <p class="lead">Kyro transforme les données financières complexes en analyses claires. Choisissez votre niveau, nous adaptons le reste.</p>
+
+    <div class="levels">
+      <button class="level-card beginner" type="button" data-level="beginner">
+        <div class="level-icon">🌱</div>
+        <h2>Je débute</h2>
+        <p>Je découvre l'investissement et je veux comprendre les bases sans me perdre dans le jargon financier.</p>
+        <span class="go">Commencer <b>→</b></span>
+      </button>
+      <button class="level-card advanced" type="button" data-level="advanced">
+        <div class="level-icon">📊</div>
+        <h2>J'ai déjà des bases</h2>
+        <p>Je m'y connais un p'tit peu et je veux approfondir mes connaissances avec davantage de données.</p>
+        <span class="go">Explorer <b>→</b></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- LISTE -->
+  <section class="view active" id="view-list">
+    <div class="view-head">
+      <div class="badge"><span class="dot"></span><span id="badgeText">Mode débutant</span></div>
+      <h2 id="listTitle">Choisissez une entreprise à analyser.</h2>
+      <p id="listText">Recherchez une société ou parcourez la liste des entreprises que tout le monde connaît.</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Rechercher une entreprise (ex : Tesla, LVMH, Apple…)" autocomplete="off">
+      </label>
+      <button class="filter-btn" id="filterBtn" type="button" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtrer <span class="filter-count" id="filterCount">0</span>
+      </button>
+
+      <div class="filter-panel" id="filterPanel">
+        <div class="filter-group"><h4>Pays</h4><div class="chips-row" id="countryChips"></div></div>
+        <div class="filter-group">
+          <h4>Taille de l'entreprise</h4>
+          <div class="chips-row" id="sizeChips">
+            <button class="fchip" data-size="large" type="button">Grande entreprise</button>
+            <button class="fchip" data-size="mid" type="button">Moyenne entreprise</button>
+            <button class="fchip" data-size="small" type="button">Petite entreprise</button>
+          </div>
+        </div>
+        <div class="filter-foot"><span id="filterResult"></span><button class="link-btn" id="filterReset" type="button">Réinitialiser</button></div>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <div class="list-top"><span><b id="listCount">0</b> entreprises</span><span class="only-advanced">Secteur · Capitalisation · Valorisation · Note</span><span class="only-beginner">Note sur 10</span></div>
+      <div class="list-scroll" id="list"></div>
+    </div>
+    <p class="list-note">Données d'exemple à but pédagogique, à vérifier avant tout usage. Les vraies données mondiales seront connectées prochainement.</p>
+  </section>
+
+  <!-- FICHE -->
+  <section class="view" id="view-company">
+    <button class="back" id="backBtn" type="button">← Retour à la liste</button>
+    <div id="companyMount"></div>
+  </section>
+
+  <!-- PORTEFEUILLE -->
+  <section class="view" id="view-portfolio">
+    <div class="view-head">
+      <div class="badge"><span class="dot"></span>Mon portefeuille</div>
+      <h2>Voyez ce que votre portefeuille contient vraiment.</h2>
+      <p>Saisissez la somme investie dans chaque action ou ETF : Kyro affiche la répartition par entreprise et par pays, vos points forts et vos points faibles.</p>
+    </div>
+
+    <div class="pf-grid">
+      <div class="card">
+        <h3>Mes investissements</h3>
+        <p class="hint">Ajoutez en un clic ou tapez un nom (ex : « Apple 1000 € »).</p>
+        <div class="qa-wrap" id="qaWrap"></div>
+        <div id="pfRows"></div>
+        <div class="pf-total"><span>Total investi</span><b id="pfTotal">0 €</b></div>
+        <div class="pf-actions">
+          <button class="btn-chunk" id="pfAdd" type="button">+ Ligne</button>
+          <button class="btn-chunk indigo" id="pfExample" type="button">Exemple</button>
+          <button class="btn-chunk green" id="pfRun" type="button">Analyser</button>
+        </div>
+        <div class="pf-msg" id="pfMsg"></div>
+        <datalist id="pfList"></datalist>
+      </div>
+
+      <div id="pfResult" class="card">
+        <div class="pf-empty"><div class="big">🎯</div><br>Votre analyse apparaîtra ici.<br>Ajoutez vos lignes puis cliquez sur « Analyser ».</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="view" id="view-about">
+    <div class="view-head">
+      <div class="badge"><span class="dot"></span>À propos</div>
+      <h2>Le projet Kyro.</h2>
+    </div>
+    <div class="about-box">
+      <div class="card">
+        <h3>Bientôt ici</h3>
+        <p class="hint" style="margin-bottom:0">Cette section présentera le projet Kyro : pourquoi il existe, à qui il s'adresse et où il va. Le contenu sera rédigé prochainement.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ASSISTANT IA : emplacements prêts, sans contenu -->
+<button class="ai-fab" id="aiFab" type="button"><span class="spark">✦</span><span class="ai-name">Viro AI</span></button>
+
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="Assistant IA">
+  <div class="ai-head">
+    <strong class="ai-name">Viro AI</strong>
+    <button class="ai-close" id="aiClose" type="button" aria-label="Fermer">×</button>
+  </div>
+  <div class="ai-body">
+    <div class="slot" id="aiSlot"></div>
+  </div>
+</div>
+
+<div class="modal" id="aiModal">
+  <div class="modal-card">
+    <button class="modal-x" id="aiModalClose" type="button" aria-label="Fermer">×</button>
+    <div class="slot" id="aiModalSlot"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="left"><strong>Créé par Loup pour vous aider !</strong><br>Informations à but pédagogique, pas de conseil en investissement.</div>
+  <div class="signature">créé par Loup</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
